@@ -1,12 +1,32 @@
-import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Saira_Stencil_One, Commissioner } from "next/font/google";
 import "./globals.css";
+import { PHONE_TEL } from "@/lib/contact";
 
-const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+// Hər iki şriftdə ə, ğ, ı, İ, ş, ç, ö, ü var — cmap ilə yoxlanılıb.
+const stencil = Saira_Stencil_One({
+  variable: "--font-saira-stencil",
+  weight: "400",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
+
+const commissioner = Commissioner({
+  variable: "--font-commissioner",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Saf Bal",
+  url: "https://safbal.az",
+  telephone: PHONE_TEL,
+  logo: "https://safbal.az/logo.png",
+  address: { "@type": "PostalAddress", addressLocality: "Bakı", addressCountry: "AZ" },
+  currenciesAccepted: "AZN",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://safbal.az"),
@@ -43,6 +63,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#9DBFD6",
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -51,9 +76,30 @@ export default function RootLayout({
   return (
     <html
       lang="az"
-      className={`${nunito.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${stencil.variable} ${commissioner.variable}`}
     >
-      <body className="min-h-screen">{children}</body>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="min-h-screen">
+        <a
+          href="#ballar"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[3px] focus:bg-tar focus:text-sari focus:px-5 focus:py-3 focus:font-semibold"
+        >
+          Ballara keç
+        </a>
+        {children}
+        {/* Cloudflare Web Analytics: cookieless daily visitor counts. */}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "693de871ba6a4e34b07259a30154706a"}'
+        />
+      </body>
     </html>
   );
 }

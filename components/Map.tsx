@@ -1,33 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
 
-const BEE_SVG = `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="56" height="56">
-  <!-- Glow circle -->
-  <circle cx="32" cy="32" r="30" fill="#F5A623" opacity="0.15"/>
-  <!-- Pin shadow -->
-  <ellipse cx="32" cy="61" rx="6" ry="2" fill="#00000033"/>
-  <!-- Pin stem -->
-  <line x1="32" y1="48" x2="32" y2="60" stroke="#D4891C" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- Body -->
-  <ellipse cx="32" cy="30" rx="10" ry="13" fill="#F5A623"/>
-  <!-- Stripes -->
-  <rect x="22" y="25" width="20" height="4" rx="2" fill="#1A1A1A" opacity="0.7"/>
-  <rect x="22" y="32" width="20" height="4" rx="2" fill="#1A1A1A" opacity="0.7"/>
-  <!-- Head -->
-  <circle cx="32" cy="17" r="6" fill="#1A1A1A"/>
-  <!-- Eyes -->
-  <circle cx="29.5" cy="16" r="1.5" fill="white"/>
-  <circle cx="34.5" cy="16" r="1.5" fill="white"/>
-  <!-- Antennae -->
-  <line x1="29" y1="12" x2="24" y2="6" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="23.5" cy="5.5" r="1.5" fill="#F5A623"/>
-  <line x1="35" y1="12" x2="40" y2="6" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="40.5" cy="5.5" r="1.5" fill="#F5A623"/>
-  <!-- Wings -->
-  <ellipse cx="19" cy="25" rx="8" ry="5" fill="white" opacity="0.75" transform="rotate(-20 19 25)"/>
-  <ellipse cx="45" cy="25" rx="8" ry="5" fill="white" opacity="0.75" transform="rotate(20 45 25)"/>
+/* Map pin in the hive world: a small painted box with its tar lid, on a post. */
+const PIN_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" width="44" height="58">
+  <ellipse cx="24" cy="61" rx="7" ry="2.2" fill="#221B1633"/>
+  <rect x="22" y="36" width="4" height="24" fill="#221B16"/>
+  <rect x="6" y="12" width="36" height="26" fill="#E7B548" stroke="#221B16" stroke-width="2.5"/>
+  <rect x="3" y="6" width="42" height="7" rx="1" fill="#221B16"/>
+  <rect x="17" y="19" width="14" height="4" rx="2" fill="#221B16" opacity="0.6"/>
 </svg>
 `;
 
@@ -58,24 +41,25 @@ export default function Map() {
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        subdomains: "abc",
         maxZoom: 19,
       }).addTo(map);
 
-      const beeIcon = L.divIcon({
-        html: BEE_SVG,
+      const pinIcon = L.divIcon({
+        html: PIN_SVG,
         className: "",
-        iconSize: [56, 70],
-        iconAnchor: [28, 68],
-        popupAnchor: [0, -68],
+        iconSize: [44, 58],
+        iconAnchor: [22, 58],
+        popupAnchor: [0, -56],
       });
 
-      L.marker([lat, lng], { icon: beeIcon })
+      L.marker([lat, lng], { icon: pinIcon })
         .addTo(map)
         .bindPopup(
-          `<div style="font-family:'Nunito',sans-serif;padding:4px 2px;min-width:150px">
-            <strong style="color:#1A1A1A;font-size:14px">🍯 Saf Bal</strong><br/>
-            <span style="color:#888;font-size:12px">Bakı, Azərbaycan</span><br/>
-            <a href="tel:+994503686882" style="color:#F5A623;font-size:12px;text-decoration:none;margin-top:4px;display:block">+994 50 368 68 82</a>
+          `<div style="font-family:var(--font-commissioner),sans-serif;padding:4px 2px;min-width:150px">
+            <strong style="color:#221B16;font-size:14px">Saf Bal</strong><br/>
+            <span style="color:#5a4d43;font-size:12px">Bakı, Azərbaycan</span><br/>
+            <a href="tel:${PHONE_TEL}" style="color:#221B16;font-weight:600;font-size:12px;text-decoration:none;margin-top:4px;display:block">${PHONE_DISPLAY}</a>
           </div>`,
           { maxWidth: 200 }
         )
@@ -97,5 +81,5 @@ export default function Map() {
     };
   }, []);
 
-  return <div ref={mapRef} className="w-full h-[450px] z-0" />;
+  return <div ref={mapRef} className="w-full h-[420px] lg:h-[540px] z-0" />;
 }

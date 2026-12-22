@@ -1,25 +1,28 @@
-import Navbar from "@/components/Navbar";
+import BeeStage from "@/components/BeeStage";
+import MobileMenu from "@/components/MobileMenu";
 import Hero from "@/components/Hero";
-import ImageSlider from "@/components/ImageSlider";
-import ProductGrid from "@/components/ProductGrid";
-import Pricing from "@/components/Pricing";
-import Stores from "@/components/Stores";
-import Delivery from "@/components/Delivery";
-import About from "@/components/About";
-import Footer from "@/components/Footer";
+import Honeys from "@/components/Honeys";
+import Prices from "@/components/Prices";
+import Story from "@/components/Story";
+import Landscape from "@/components/Landscape";
+import WhereToBuy from "@/components/WhereToBuy";
+import SiteFooter from "@/components/SiteFooter";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <Hero />
-      <ImageSlider />
-      <ProductGrid />
-      <Pricing />
-      <Stores />
-      <Delivery />
-      <About />
-      <Footer />
+      <BeeStage />
+      <MobileMenu />
+      <main>
+        <Hero />
+        <Honeys />
+        <Prices />
+        <Landscape />
+        <Story />
+        <WhereToBuy />
+      </main>
+      <SiteFooter />
     </>
   );
 }
+
